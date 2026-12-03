@@ -249,6 +249,39 @@
     transform:translate(-50%,-50%) scale(1.12);
     outline:none;
   }
+  /* ---------- turnaround link ---------- */
+  .turnaround-link{
+    display:block;
+    cursor:pointer;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .turnaround-link:hover, .turnaround-link:focus-visible{
+    transform:translateY(-3px);
+    box-shadow:0 0 0 2px var(--primary-pink);
+    outline:none;
+  }
+  .turnaround-hint{
+    position:absolute;
+    right:.7rem;
+    bottom:.7rem;
+    z-index:2;
+    background-color:rgba(255,95,150,.9);
+    color:#fff;
+    font-size:.75rem;
+    font-weight:bold;
+    padding:.35rem .75rem;
+    border-radius:999px;
+    pointer-events:none;
+  }
+
+  /* ---------- image protection：禁止拖曳 / 長按存圖 / 選取 ---------- */
+  img{
+    -webkit-user-drag:none;
+    user-select:none;
+    -webkit-user-select:none;
+    -webkit-touch-callout:none;
+  }
+
   .media-caption{
     text-align:center;
     font-size:.76rem;
@@ -391,10 +424,11 @@
   <!-- ===== Character turnaround ===== -->
   <div class="card">
     <h2 class="section-title">角色三視圖</h2>
-    <div class="media-frame">
-      <!-- 換成你自己的三視圖圖檔連結，例如 assets/ribi-turnaround.png -->
+    <!-- 點擊三視圖會在新分頁開啟 Google Drive 資料夾 -->
+    <a class="media-frame turnaround-link" href="https://drive.google.com/drive/folders/1y75PGZr_vC2po2_DguHSdFBBzbmGvM_4" target="_blank" rel="noopener" aria-label="前往 Google Drive 查看角色三視圖">
       <img src="https://raw.githubusercontent.com/yazawaribii-code/RibiPortfolio/main/portfolio/vtuber/webp/Ribi.webp" alt="魔法少女莉比醬 角色三視圖" fetchpriority="high">
-    </div>
+      <span class="turnaround-hint"><i class="fa-solid fa-up-right-from-square"></i> 點我看更多 </span>
+    </a>
     <p class="media-caption"></p>
   </div>
 
@@ -548,6 +582,16 @@
 </div>
 
 <script>
+  /* ---------- 0. 圖片保護：所有圖片（包含之後動態產生的影片縮圖）都不能右鍵、拖曳 ---------- */
+  (function(){
+    document.addEventListener('contextmenu', function(e){
+      if(e.target && e.target.tagName === 'IMG'){ e.preventDefault(); }
+    });
+    document.addEventListener('dragstart', function(e){
+      if(e.target && e.target.tagName === 'IMG'){ e.preventDefault(); }
+    });
+  })();
+
   /* ---------- 1. magic bubble + star/heart backdrop ---------- */
   (function(){
     var field = document.getElementById('bubbleField');
